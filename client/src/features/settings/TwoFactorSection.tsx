@@ -74,7 +74,7 @@ function EnableDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (op
 
   return (
     <Dialog open={open} onOpenChange={handleOpen}>
-      <DialogContent showClose={!recovery} onInteractOutside={(e) => recovery && e.preventDefault()} onEscapeKeyDown={(e) => recovery && e.preventDefault()}>
+      <DialogContent  onInteractOutside={(e) => recovery && e.preventDefault()} onEscapeKeyDown={(e) => recovery && e.preventDefault()}>
         {recovery ? (
           <>
             <DialogHeader>

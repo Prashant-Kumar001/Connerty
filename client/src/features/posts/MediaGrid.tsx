@@ -58,7 +58,7 @@ export function MediaGrid({ media, className }: { media: MediaItem[]; className?
       </div>
 
       <Dialog open={open !== null} onOpenChange={(o) => !o && setOpen(null)}>
-        <DialogContent showClose className="top-0 bottom-auto left-0 grid h-dvh max-h-none max-w-none translate-x-0 place-items-center rounded-none border-0 bg-black/95 p-0 sm:top-0 sm:left-0 sm:max-w-none sm:translate-x-0 sm:rounded-none" aria-describedby={undefined}>
+        <DialogContent  className="top-0 bottom-auto left-0 grid h-dvh max-h-none max-w-none translate-x-0 place-items-center rounded-none border-0 bg-black/95 p-0 sm:top-0 sm:left-0 sm:max-w-none sm:translate-x-0 sm:rounded-none" aria-describedby={undefined}>
           <DialogTitle className="sr-only">Image viewer</DialogTitle>
           {open !== null && images[open] && <img src={sized(images[open].url, 1600)} alt="" className="max-h-dvh max-w-full object-contain" />}
           {open !== null && open > 0 && (
