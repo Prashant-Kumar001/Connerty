@@ -1,0 +1,28 @@
+{
+  "name": "connectly",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Connectly - a secure, real-time social network (MERN + TypeScript + shadcn/ui)",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,magenta \"npm:dev -w server\" \"npm:dev -w client\"",
+    "dev:server": "npm run dev -w server",
+    "dev:client": "npm run dev -w client",
+    "build": "npm run build -w server && npm run build -w client",
+    "typecheck": "npm run typecheck -w server",
+    "test:e2e": "npm run test:e2e -w server",
+    "seed:admin": "npm run seed:admin -w server",
+    "db:up": "docker compose up -d mongo",
+    "db:down": "docker compose down",
+    "test:realtime": "npm run test:realtime -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7"
+  }
+}

@@ -1,0 +1,24 @@
+# Local development database only. Do NOT reuse these credentials anywhere real.
+# Start with:  docker compose up -d mongo
+services:
+  mongo:
+    image: mongo:7
+    container_name: connectly-mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: connectly
+      MONGO_INITDB_ROOT_PASSWORD: connectly_dev_password
+      MONGO_INITDB_DATABASE: connectly
+    ports:
+      # bound to localhost only so the dev DB is not exposed to your network
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mongo-data:
