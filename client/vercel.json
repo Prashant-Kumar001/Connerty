@@ -15,8 +15,8 @@
       "destination": "https://connectly-api-yc64.onrender.com/api/:path*"
     },
     {
-      "source": "/socket.io/:path*",
-      "destination": "https://connectly-api-yc64.onrender.com/socket.io/:path*"
+      "source": "/socket.io/(.*)",
+      "destination": "https://connectly-api-yc64.onrender.com/socket.io/$1"
     },
     {
       "source": "/((?!assets/).*)",
