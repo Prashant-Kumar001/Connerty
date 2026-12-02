@@ -6,8 +6,8 @@
   "outputDirectory": "dist",
   "build": { "env": { "VITE_SOCKET_TRANSPORTS": "polling" } },
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://YOUR-SERVICE.onrender.com/api/:path*" },
-    { "source": "/socket.io/:path*", "destination": "https://YOUR-SERVICE.onrender.com/socket.io/:path*" },
+    { "source": "/api/:path*", "destination": "https://connectly-api-yc64.onrender.com/api/:path*" },
+    { "source": "/socket.io/:path*", "destination": "https://connectly-api-yc64.onrender.com/socket.io/:path*" },
     { "source": "/((?!assets/).*)", "destination": "/index.html" }
   ]
 }
