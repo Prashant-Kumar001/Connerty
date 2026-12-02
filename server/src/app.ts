@@ -20,7 +20,6 @@ export function createApp(): Express {
   const app = express();
 
   app.disable("x-powered-by");
-  // Number of reverse proxies in front of us: needed so req.ip (rate limits, audit log) is the real client.
   app.set("trust proxy", env.TRUST_PROXY);
 
   app.use(
@@ -42,7 +41,6 @@ export function createApp(): Express {
             ? "warn"
             : "info",
       serializers: {
-        // Log the route, never the query string (it can carry tokens or search terms).
         req: (req) => ({
           id: req.id,
           method: req.method,
@@ -53,7 +51,6 @@ export function createApp(): Express {
     }),
   );
 
-  // This service only emits JSON, so the CSP can forbid everything.
   app.use(
     helmet({
       contentSecurityPolicy: {
@@ -83,7 +80,6 @@ export function createApp(): Express {
   );
   app.use(compression());
 
-  // Health probes are cheap and unauthenticated; they sit before the rate limiter on purpose.
   app.get("/health", (_req, res) => {
     res.json({ status: "ok" });
   });

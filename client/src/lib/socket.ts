@@ -2,17 +2,16 @@ import { io, type Socket } from "socket.io-client";
 
 let socket: Socket | null = null;
 
-// WebSocket is the default. Hosts that can't proxy WebSockets (Vercel rewrites) set VITE_SOCKET_TRANSPORTS=polling.
+// Local dev uses WebSocket. A deployed build uses long-polling by default, because Vercel rewrites can't proxy
+// WebSockets. Set VITE_SOCKET_TRANSPORTS=websocket only when the API is served from the same host as the app.
+const mode = import.meta.env.VITE_SOCKET_TRANSPORTS;
 const transports: ("websocket" | "polling")[] =
-  import.meta.env.VITE_SOCKET_TRANSPORTS === "polling"
-    ? ["polling"]
-    : ["websocket"];
+  mode === "websocket"
+    ? ["websocket"]
+    : mode === "polling" || import.meta.env.PROD
+      ? ["polling"]
+      : ["websocket"];
 
-/**
- * One shared connection for the whole app. Auth rides on the HTTP-only access
- * cookie (same origin through the Vite proxy / reverse proxy), so no token ever
- * touches JavaScript.
- */
 export function getSocket(): Socket {
   if (!socket) {
     socket = io(import.meta.env.VITE_SOCKET_URL || undefined, {
@@ -36,7 +35,6 @@ type Ack<T> =
   | ({ ok: true } & T)
   | { ok: false; error: { code: string; message: string } };
 
-/** Promise wrapper around Socket.io acknowledgements, with a timeout. */
 export function emitWithAck<T extends object = object>(
   event: string,
   payload: unknown,
