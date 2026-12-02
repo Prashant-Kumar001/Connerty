@@ -37,7 +37,6 @@ const schema = z
     ACCESS_TOKEN_TTL_MINUTES: z.coerce.number().int().min(1).max(60).default(15),
     REFRESH_TOKEN_TTL_DAYS: z.coerce.number().int().min(1).max(90).default(30),
     BCRYPT_ROUNDS: z.coerce.number().int().min(10).max(15).default(12),
-    /** Unverified users can browse but not post/comment/message. Defaults to on in production. */
     REQUIRE_EMAIL_VERIFICATION: z.enum(['true', 'false']).optional(),
     ENCRYPTION_KEY: z
       .string({ error: 'ENCRYPTION_KEY is required' })
