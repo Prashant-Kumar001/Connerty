@@ -1,28 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
-  "installCommand": "npm ci",
-  "buildCommand": "npm run build -w client",
-  "outputDirectory": "client/dist",
+  "framework": "vite",
+  "installCommand": "npm install",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
   "build": { "env": { "VITE_SOCKET_TRANSPORTS": "polling" } },
   "rewrites": [
     { "source": "/api/:path*", "destination": "https://YOUR-SERVICE.onrender.com/api/:path*" },
     { "source": "/socket.io/:path*", "destination": "https://YOUR-SERVICE.onrender.com/socket.io/:path*" },
     { "source": "/((?!assets/).*)", "destination": "/index.html" }
-  ],
-  "headers": [
-    {
-      "source": "/assets/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
-    },
-    {
-      "source": "/(.*)",
-      "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains" }
-      ]
-    }
   ]
 }
