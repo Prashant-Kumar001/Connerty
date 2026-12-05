@@ -5,98 +5,140 @@
  */
 
 // ── Accounts ────────────────────────────────────────────────
-export const ROLES = ['user', 'moderator', 'admin'] as const;
+export const ROLES = ["user", "moderator", "admin"] as const;
 export type Role = (typeof ROLES)[number];
 
-export const ACCOUNT_STATUSES = ['active', 'suspended', 'banned', 'deactivated'] as const;
+export const ACCOUNT_STATUSES = [
+  "active",
+  "suspended",
+  "banned",
+  "deactivated",
+] as const;
 export type AccountStatus = (typeof ACCOUNT_STATUSES)[number];
 
-export const THEMES = ['light', 'dark', 'system'] as const;
+export const THEMES = ["light", "dark", "system"] as const;
 export type Theme = (typeof THEMES)[number];
 
-export const DM_PERMISSIONS = ['everyone', 'followers', 'none'] as const;
+export const DM_PERMISSIONS = ["everyone", "followers", "none"] as const;
 export type DmPermission = (typeof DM_PERMISSIONS)[number];
 
 export const USERNAME_REGEX = /^[a-z0-9_]{3,20}$/;
 
 /** Usernames nobody may register: they collide with routes or impersonate staff. */
 export const RESERVED_USERNAMES: readonly string[] = [
-  'admin', 'administrator', 'root', 'support', 'help', 'security', 'staff', 'moderator', 'mod',
-  'system', 'official', 'connectly', 'api', 'www', 'mail', 'null', 'undefined', 'me',
-  'login', 'logout', 'register', 'signup', 'signin', 'settings', 'explore', 'search', 'home',
-  'messages', 'notifications', 'bookmarks', 'profile', 'about', 'terms', 'privacy', 'static',
+  "admin",
+  "administrator",
+  "root",
+  "support",
+  "help",
+  "security",
+  "staff",
+  "moderator",
+  "mod",
+  "system",
+  "official",
+  "connectly",
+  "api",
+  "www",
+  "mail",
+  "null",
+  "undefined",
+  "me",
+  "login",
+  "logout",
+  "register",
+  "signup",
+  "signin",
+  "settings",
+  "explore",
+  "search",
+  "home",
+  "messages",
+  "notifications",
+  "bookmarks",
+  "reels",
+  "profile",
+  "about",
+  "terms",
+  "privacy",
+  "static",
 ];
 
 // ── Content ─────────────────────────────────────────────────
-export const POST_VISIBILITIES = ['public', 'followers', 'private'] as const;
+export const POST_VISIBILITIES = ["public", "followers", "private"] as const;
 export type PostVisibility = (typeof POST_VISIBILITIES)[number];
 
 /** `hidden` = hidden by moderators pending review, `removed` = taken down. */
-export const CONTENT_STATUSES = ['active', 'hidden', 'removed'] as const;
+export const CONTENT_STATUSES = ["active", "hidden", "removed"] as const;
 export type ContentStatus = (typeof CONTENT_STATUSES)[number];
 
-export const MEDIA_TYPES = ['image', 'video'] as const;
+export const MEDIA_TYPES = ["image", "video"] as const;
 export type MediaType = (typeof MEDIA_TYPES)[number];
 
-export const FOLLOW_STATUSES = ['pending', 'accepted'] as const;
+export const FOLLOW_STATUSES = ["pending", "accepted"] as const;
 export type FollowStatus = (typeof FOLLOW_STATUSES)[number];
 
-export const LIKE_TARGETS = ['post', 'comment'] as const;
+export const LIKE_TARGETS = ["post", "comment"] as const;
 export type LikeTarget = (typeof LIKE_TARGETS)[number];
 
 // ── Notifications ───────────────────────────────────────────
 export const NOTIFICATION_TYPES = [
-  'like',
-  'comment',
-  'reply',
-  'follow',
-  'follow_request',
-  'follow_accepted',
-  'mention',
-  'repost',
-  'quote',
-  'system',
+  "like",
+  "comment",
+  "reply",
+  "follow",
+  "follow_request",
+  "follow_accepted",
+  "mention",
+  "repost",
+  "quote",
+  "system",
 ] as const;
 export type NotificationType = (typeof NOTIFICATION_TYPES)[number];
 
 // ── Moderation ──────────────────────────────────────────────
-export const REPORT_TARGETS = ['post', 'comment', 'user', 'message'] as const;
+export const REPORT_TARGETS = ["post", "comment", "user", "message"] as const;
 export type ReportTarget = (typeof REPORT_TARGETS)[number];
 
 export const REPORT_REASONS = [
-  'spam',
-  'harassment',
-  'hate_speech',
-  'violence',
-  'nudity',
-  'misinformation',
-  'impersonation',
-  'self_harm',
-  'other',
+  "spam",
+  "harassment",
+  "hate_speech",
+  "violence",
+  "nudity",
+  "misinformation",
+  "impersonation",
+  "self_harm",
+  "other",
 ] as const;
 export type ReportReason = (typeof REPORT_REASONS)[number];
 
-export const REPORT_STATUSES = ['open', 'reviewing', 'resolved', 'dismissed'] as const;
+export const REPORT_STATUSES = [
+  "open",
+  "reviewing",
+  "resolved",
+  "dismissed",
+] as const;
 export type ReportStatus = (typeof REPORT_STATUSES)[number];
 
 export const REPORT_ACTIONS = [
-  'none',
-  'content_hidden',
-  'content_removed',
-  'user_warned',
-  'user_suspended',
-  'user_banned',
+  "none",
+  "content_hidden",
+  "content_removed",
+  "user_warned",
+  "user_suspended",
+  "user_banned",
 ] as const;
 export type ReportAction = (typeof REPORT_ACTIONS)[number];
 
 // ── Sessions ────────────────────────────────────────────────
 export const SESSION_REVOKE_REASONS = [
-  'logout',
-  'logout_all',
-  'reuse_detected',
-  'password_change',
-  'admin',
-  'account_disabled',
+  "logout",
+  "logout_all",
+  "reuse_detected",
+  "password_change",
+  "admin",
+  "account_disabled",
 ] as const;
 export type SessionRevokeReason = (typeof SESSION_REVOKE_REASONS)[number];
 

@@ -9,6 +9,7 @@
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
     "seed:admin": "tsx src/scripts/seedAdmin.ts",
+    "seed:demo": "tsx src/scripts/seedDemo.ts",
     "test:api": "tsx tests/api.integration.ts",
     "test:ratelimit": "tsx tests/ratelimit.integration.ts",
     "test": "npm run test:api && npm run test:ratelimit",

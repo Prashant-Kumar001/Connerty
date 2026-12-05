@@ -26,3 +26,4 @@ Thumbs.db
 # uploads (Multer temp dir, if used)
 tmp/
 uploads/
+seedDemo.ts
